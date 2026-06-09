@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>长桑君脉法 · 数字化中医脉诊百科</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style>
+        /* 酷炫的全屏滚动核心样式 */
+        html, body {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            overflow: hidden;
+            background-color: #0b0f19;
+            color: #f3f4f6;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        }
+        .scroll-container {
+            height: 100%;
+            scroll-snap-type: y mandatory;
+            overflow-y: scroll;
+            scroll-behavior: smooth;
+        }
+        .section {
+            height: 100vh;
+            scroll-snap-align: start;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            padding: 2rem;
+            box-sizing: border-box;
+        }
+        /* 隐藏滚动条 */
+        .scroll-container::-webkit-scrollbar {
+            display: none;
+        }
+        .scroll-container {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        /* 现代霓虹国风渐变与动画 */
+        .text-gradient {
+            background: linear-gradient(135deg, #6ee7b7 0%, #3b82f6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .pulse-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(12px);
+            transition: all 0.5s ease;
+        }
+        .pulse-card:hover {
+            transform: translateY(-5px);
+            border-color: #3b82f6;
+            box-shadow: 0 10px 30px rgba(59, 130, 246, 0.2);
+        }
+        /* 右侧悬浮导航圆点 */
+        .dot-nav {
+            position: fixed;
+            right: 2rem;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            z-index: 100;
+        }
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.3);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .dot.active {
+            background: #3b82f6;
+            transform: scale(1.3);
+            box-shadow: 0 0 10px #3b82f6;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="dot-nav">
+        <div class="dot active" onclick="scrollToSection(0)"></div>
+        <div class="dot" onclick="scrollToSection(1)"></div>
+        <div class="dot" onclick="scrollToSection(2)"></div>
+        <div class="dot" onclick="scrollToSection(3)"></div>
+        <div class="dot" onclick="scrollToSection(4)"></div>
+    </div>
+
+    <div class="scroll-container" id="container">
+
+        <section class="section bg-gradient-to-br from-slate-950 via-slate-900 to-blue-950">
+            <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(59,130,246,0.1),transparent_60%)]"></div>
+            <div class="text-center z-10 max-w-4xl px-4 animate-fade-in">
+                <span class="text-blue-400 font-semibold tracking-widest uppercase text-sm block mb-3">CHANG SANG JUN</span>
+                <h1 class="text-5xl md:text-7xl font-bold tracking-tight mb-6">
+                    长桑君脉法
+                </h1>
+                <p class="text-gradient text-2xl md:text-3xl font-medium mb-8">
+                    让中医脉诊从“指下难明”到“图形化记录”
+                </p>
+                <div class="w-24 h-1 bg-blue-500 mx-auto mb-8 rounded-full"></div>
+                <p class="text-slate-400 text-lg max-w-xl mx-auto mb-12">
+                    源自战国流传千年的三部九候古脉法体系，历经三十载破译，重塑现代数字化自测革新。
+                </p>
+                <button onclick="scrollToSection(1)" class="bg-blue-600 hover:bg-blue-500 text-white font-medium px-8 py-4 rounded-full shadow-lg shadow-blue-600/30 transition-all transform hover:-translate-y-0.5 cursor-pointer">
+                    开启探索之旅 ↓
+                </button>
+            </div>
+        </section>
+
+        <section class="section bg-slate-950">
+            <div class="max-w-5xl w-full z-10">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-4">创始人与起源</h2>
+                    <div class="w-12 h-1 bg-emerald-500 mx-auto rounded-full"></div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="pulse-card p-8 rounded-2xl">
+                        <h3 class="text-xl font-bold text-emerald-400 mb-4">千古渊源：长桑禁方</h3>
+                        <p class="text-slate-400 leading-relaxed text-sm md:text-base">
+                            脉法溯源于战国名医长桑君与扁鹊的“禁方”传说。长桑君秘传禁方与神药予扁鹊，饮后能“视见垣一方人”，透视五脏症结。这一脉法是对先祖口诀的深邃传承，形成了极具实用价值的古医三部九候体系。
+                        </p>
+                    </div>
+                    <div class="pulse-card p-8 rounded-2xl">
+                        <h3 class="text-xl font-bold text-blue-400 mb-4">学术领航：李树森教授</h3>
+                        <p class="text-slate-400 leading-relaxed text-sm md:text-base">
+                            晚清御赐中医、民国吉林名医李五先生传人。现任世界中联脉象研究专业委员会副会长。李教授八岁随祖父习脉，潜心钻研五十余载，历时30余年攻关，将家传秘诀转化为可以标准化、可视化的现代脉学流派。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section bg-gradient-to-tr from-slate-950 to-slate-900">
+            <div class="max-w-5xl w-full z-10 text-center">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">气精化生 · 格物致知</h2>
+                <div class="w-12 h-1 bg-blue-500 mx-auto mb-12 rounded-full"></div>
+                
+                <div class="pulse-card p-10 rounded-3xl max-w-3xl mx-auto mb-8 border-l-4 border-l-blue-500">
+                    <p class="text-2xl md:text-3xl font-serif text-slate-200 tracking-wide italic mb-4">
+                        “千年黄河易改道，百岁太渊左右滚；<br>水火无情天上来，气精媾和脉中神。”
+                    </p>
+                    <span class="text-sm text-slate-500">— 脉法核心源头歌诀</span>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-left max-w-3xl mx-auto">
+                    <div class="p-4">
+                        <h4 class="text-lg font-bold text-slate-200 mb-2">⚡ 气精化生原理</h4>
+                        <p class="text-slate-400 text-sm">天地以水火为二用，人身以气精为二用。气与精在一往一来中相合相生，化生为脉中之血，直观反映人体阴阳、寒热、虚实。</p>
+                    </div>
+                    <div class="p-4">
+                        <h4 class="text-lg font-bold text-slate-200 mb-2">🔍 格物致知的哲学</h4>
+                        <p class="text-slate-400 text-sm">通过观察自然界中黄河改道、水流速度、煮粥冷热等具象现象，去还原和理解复杂的血管脉道、脉位、清浊变化。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section bg-slate-950">
+            <div class="max-w-5xl w-full z-10">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-4">脉息术：数字化的健康晴雨表</h2>
+                    <p class="text-slate-400 text-sm mt-2">一分钟检测脉搏与呼吸次数的比值（脉息比），快速判别病机</p>
+                    <div class="w-12 h-1 bg-red-500 mx-auto mt-4 rounded-full"></div>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="pulse-card p-6 rounded-2xl border-t-4 border-t-blue-500">
+                        <div class="text-sm text-blue-400 font-mono mb-2">比值 &lt; 4.0</div>
+                        <h3 class="text-xl font-bold mb-3">少气状态</h3>
+                        <p class="text-slate-400 text-sm mb-4">常提示血虚、气虚，身体动力匮乏。</p>
+                        <span class="text-xs bg-blue-950/50 text-blue-300 px-3 py-1 rounded-full">调理：姜枣红糖水</span>
+                    </div>
+                    <div class="pulse-card p-6 rounded-2xl border-t-4 border-t-emerald-500">
+                        <div class="text-sm text-emerald-400 font-mono mb-2">比值 4.0 - 5.0 (理想4.5)</div>
+                        <h3 class="text-xl font-bold mb-3">平人状态</h3>
+                        <p class="text-slate-400 text-sm mb-4">阴阳协调，气血运行相对平衡稳定。</p>
+                        <span class="text-xs bg-emerald-950/50 text-emerald-300 px-3 py-1 rounded-full">保持良好作息与运动</span>
+                    </div>
+                    <div class="pulse-card p-6 rounded-2xl border-t-4 border-t-red-500">
+                        <div class="text-sm text-red-400 font-mono mb-2">比值 &gt; 5.0</div>
+                        <h3 class="text-xl font-bold mb-3">脉躁状态</h3>
+                        <p class="text-slate-400 text-sm mb-4">提示体内有热（实热/虚热），代谢亢进。</p>
+                        <span class="text-xs bg-red-950/50 text-red-300 px-3 py-1 rounded-full">调理：白萝卜水</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section bg-gradient-to-br from-slate-900 to-slate-950">
+            <div class="max-w-5xl w-full z-10">
+                <div class="text-center mb-10">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-4">可视化脉图与“四大名捕”</h2>
+                    <p class="text-slate-400 text-sm mt-2">独创“三横二竖一弧一折”脉诊图，实现脉象的心电图式对比</p>
+                    <div class="w-12 h-1 bg-purple-500 mx-auto mt-4 rounded-full"></div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="pulse-card p-5 rounded-xl">
+                        <div class="text-purple-400 text-lg font-bold mb-2">① 动脉</div>
+                        <p class="text-slate-400 text-xs leading-relaxed">指下上抬撞击感剧烈。主腑热脏寒、胆热肝寒。是捕捉“刻下”当下急性病机与抓独的支撑点。</p>
+                    </div>
+                    <div class="pulse-card p-5 rounded-xl">
+                        <div class="text-purple-400 text-lg font-bold mb-2">② 寸上脉</div>
+                        <p class="text-slate-400 text-xs leading-relaxed">脉动超过腕横纹上至掌根。代表体内阴精极度亏损、阴虚内热，在临床上具有重大防癌预警价值。</p>
+                    </div>
+                    <div class="pulse-card p-5 rounded-xl">
+                        <div class="text-purple-400 text-lg font-bold mb-2">③ 浊脉</div>
+                        <p class="text-slate-400 text-xs leading-relaxed">指感浑浊不清。多提示体内代谢废物堆积，血液及组织液清澈度下降，身体排毒解毒功能受阻。</p>
+                    </div>
+                    <div class="pulse-card p-5 rounded-xl">
+                        <div class="text-purple-400 text-lg font-bold mb-2">④ 见骨脉</div>
+                        <p class="text-slate-400 text-xs leading-relaxed">重按至骨方得之脉。提示邪气深重或脏腑深层器质性病变，是深入探查沉疴痼疾的重要路标。</p>
+                    </div>
+                </div>
+                
+                <div class="mt-8 text-center pulse-card p-4 rounded-xl max-w-xl mx-auto">
+                    <span class="text-amber-400 text-xs font-bold uppercase tracking-wider block mb-1">💡 脉滚动核心定律</span>
+                    <p class="text-slate-300 text-xs">通过脉中线偏移判定寒热：外移（远离肌腱）为热化；内移（靠近肌腱）为寒化。</p>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <script>
+        const container = document.getElementById('container');
+        const dots = document.querySelectorAll('.dot');
+        const sections = document.querySelectorAll('.section');
+        
+        // 监听滚动，动态点亮右侧导航圆点
+        container.addEventListener('scroll', () => {
+            const scrollTop = container.scrollTop;
+            const height = window.innerHeight;
+            const index = Math.round(scrollTop / height);
+            
+            dots.forEach((dot, i) => {
+                if(i === index) {
+                    dot.classList.add('active');
+                } else {
+                    dot.classList.remove('active');
+                }
+            });
+        });
+
+        // 点击圆点平滑切屏
+        function scrollToSection(index) {
+            sections[index].scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
